@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Burger KingTang - Fast Food Gourmet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Fredoka+One&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['Poppins', 'sans-serif'],
+                    heading: ['Fredoka One', 'cursive']
+                },
+                extend: {
+                    colors: {
+                        primary: '#F97316',
+                        secondary: '#EA580C',
+                        accent: '#FBBF24',
+                        dark: '#1F2937',
+                        light: '#FEF3C7'
+                    },
+                    animation: {
+                        'bounce-slow': 'bounce-slow 3s infinite',
+                        'pulse-slow': 'pulse-slow 4s infinite'
+                    },
+                    keyframes: {
+                        'bounce-slow': {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        'pulse-slow': {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0.8' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80') center/cover;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .floating {
+            animation: bounce-slow 3s infinite;
+        }
+        
+        .pulse-effect {
+            animation: pulse-slow 4s infinite;
+        }
+        
+        .nav-link::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 2px;
+            background: #FBBF24;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50 text-dark">
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white shadow-md z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-heading text-primary">
+                <span class="text-secondary">Burger</span>KingTang
+            </a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#accueil" class="nav-link hover:text-primary transition">Accueil</a>
+                <a href="#menu" class="nav-link hover:text-primary transition">Menu</a>
+                <a href="#about" class="nav-link hover:text-primary transition">À Propos</a>
+                <a href="#contact" class="nav-link hover:text-primary transition">Contact</a>
+                <a href="#contact" class="bg-primary hover:bg-secondary text-white px-6 py-2 rounded-full transition flex items-center">
+                    <i class="fas fa-phone-alt mr-2"></i>
+                    Commander
+                </a>
+            </div>
+            <button id="mobile-menu-button" class="md:hidden text-primary focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white px-4 py-3 shadow-lg">
+            <a href="#accueil" class="block py-3 border-b border-gray-100 hover:text-primary transition">Accueil</a>
+            <a href="#menu" class="block py-3 border-b border-gray-100 hover:text-primary transition">Menu</a>
+            <a href="#about" class="block py-3 border-b border-gray-100 hover:text-primary transition">À Propos</a>
+            <a href="#contact" class="block py-3 hover:text-primary transition">Contact</a>
+            <a href="#contact" class="block mt-4 bg-primary hover:bg-secondary text-white px-6 py-2 rounded-full transition text-center">
+                <i class="fas fa-phone-alt mr-2"></i>
+                Commander
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-bg min-h-screen flex items-center pt-20 text-white">
+        <div class="container mx-auto px-4 py-16">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0 text-center md:text-left">
+                    <h1 class="text-4xl md:text-6xl font-heading mb-6">
+                        <span class="text-accent">Des Burgers</span> 
+                        <span class="block">Faits avec Passion</span>
+                    </h1>
+                    <p class="text-xl mb-8 max-w-lg">Découvrez nos spécialités maison préparées avec des ingrédients frais et locaux.</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4 justify-center md:justify-start">
+                        <a href="#menu" class="bg-primary hover:bg-secondary text-white px-8 py-3 rounded-full transition flex items-center justify-center">
+                            <span>Voir le Menu</span>
+                            <i class="fas fa-utensils ml-2"></i>
+                        </a>
+                        <a href="#contact" class="border-2 border-white text-white hover:bg-white hover:text-dark px-8 py-3 rounded-full transition flex items-center justify-center">
+                            <span>Nous Contacter</span>
+                            <i class="fas fa-phone-alt ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center relative">
+                    <div class="relative w-64 h-64 md:w-80 md:h-80">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Burger gourmet" 
+                             class="w-full h-full object-cover rounded-full border-4 border-accent shadow-xl floating">
+                        <div class="absolute -bottom-4 -right-4 bg-accent text-dark px-4 py-2 rounded-full shadow-lg font-bold">
+                           990fcfa
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="bg-primary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <h2 class="text-2xl font-bold mb-2">Offre Spéciale du Mois</h2>
+                    <p class="text-light">Menu KingTang : Burger + Frites + Boisson à seulement1.9fcfa0</p>
+                </div>
+                <div class="flex space-x-4">
+                    <div class="bg-white text-primary px-6 py-2 rounded-full font-bold flex items-center pulse-effect">
+                        <i class="fas fa-stopwatch mr-2"></i>
+                        <span id="countdown">24:59:59</span>
+                    </div>
+                    <a href="#contact" class="bg-accent hover:bg-light text-dark px-6 py-2 rounded-full font-bold flex items-center">
+                        <span>Commander</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading mb-4 text-primary">
+                    Notre <span class="text-secondary">Menu</span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">Découvrez nos délicieuses spécialités préparées avec des ingrédients frais</p>
+            </div>
+            
+            <!-- Menu Tabs -->
+            <div class="flex justify-center mb-12">
+                <div class="inline-flex rounded-full bg-gray-100 p-1">
+                    <button class="menu-tab active px-6 py-2 rounded-full font-medium" data-category="burgers">Burgers</button>
+                    <button class="menu-tab px-6 py-2 rounded-full font-medium" data-category="snacks">Snacks</button>
+                    <button class="menu-tab px-6 py-2 rounded-full font-medium" data-category="boissons">Boissons</button>
+                    <button class="menu-tab px-6 py-2 rounded-full font-medium" data-category="desserts">Desserts</button>
+                </div>
+            </div>
+            
+            <!-- Menu Items -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Burger 1 -->
+                <div class="menu-card bg-white rounded-xl overflow-hidden shadow-md transition duration-300" data-category="burgers">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1965&q=80" 
+                             alt="Burger Classique" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">
+                           890fcfa
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Burger Classique</h3>
+                        <p class="text-gray-600 mb-4">Pain brioché, steak 100% boeuf, cheddar, salade, tomate, oignon, sauce maison</p>
+                        <button class="add-to-cart bg-accent hover:bg-primary text-white px-4 py-2 rounded-full text-sm transition flex items-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Burger 2 -->
+                <div class="menu-card bg-white rounded-xl overflow-hidden shadow-md transition duration-300" data-category="burgers">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Burger Bacon" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">
+                           990fcfa
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Burger Bacon</h3>
+                        <p class="text-gray-600 mb-4">Pain brioché, double steak, bacon croustillant, cheddar fumé, sauce barbecue</p>
+                        <button class="add-to-cart bg-accent hover:bg-primary text-white px-4 py-2 rounded-full text-sm transition flex items-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Burger 3 -->
+                <div class="menu-card bg-white rounded-xl overflow-hidden shadow-md transition duration-300" data-category="burgers">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1603064752734-4c48eff53d05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1976&q=80" 
+                             alt="Burger Végétarien" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">
+                           1.9fcfa0
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Burger Végétarien</h3>
+                        <p class="text-gray-600 mb-4">Pain complet, steak de pois chiches, avocat, tomate séchée, roquette, sauce yoghurt</p>
+                        <button class="add-to-cart bg-accent hover:bg-primary text-white px-4 py-2 rounded-full text-sm transition flex items-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Snack 1 -->
+                <div class="menu-card bg-white rounded-xl overflow-hidden shadow-md transition duration-300 hidden" data-category="snacks">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
+                             alt="Frites Maison" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">
+                           390fcfa
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Frites Maison</h3>
+                        <p class="text-gray-600 mb-4">Frites coupées à la main avec peau, sel marin et sauce au choix</p>
+                        <button class="add-to-cart bg-accent hover:bg-primary text-white px-4 py-2 rounded-full text-sm transition flex items-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Snack 2 -->
+                <div class="menu-card bg-white rounded-xl overflow-hidden shadow-md transition duration-300 hidden" data-category="snacks">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1626074353765-517a681e40be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" 
+                             alt="Nuggets de Poulet" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">
+                           490fcfa
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Nuggets de Poulet</h3>
+                        <p class="text-gray-600 mb-4">6 pièces de poulet pané, sauce barbecue ou sweet chili</p>
+                        <button class="add-to-cart bg-accent hover:bg-primary text-white px-4 py-2 rounded-full text-sm transition flex items-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Boisson 1 -->
+                <div class="menu-card bg-white rounded-xl overflow-hidden shadow-md transition duration-300 hidden" data-category="boissons">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1554866585-cd94860890b7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1965&q=80" 
+                             alt="Soda Maison" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">
+                           250fcfa
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Soda Maison</h3>
+                        <p class="text-gray-600 mb-4">Boisson gazeuse artisanale (citron, orange, fruits rouges)</p>
+                        <button class="add-to-cart bg-accent hover:bg-primary text-white px-4 py-2 rounded-full text-sm transition flex items-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Dessert 1 -->
+                <div class="menu-card bg-white rounded-xl overflow-hidden shadow-md transition duration-300 hidden" data-category="desserts">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1887&q=80" 
+                             alt="Milkshake" 
+                             class="w-full h-full object-cover transition duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-primary text-white px-3 py-1 rounded-full text-sm font-bold">
+                           590fcfa
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Milkshake Gourmand</h3>
+                        <p class="text-gray-600 mb-4">Vanille, chocolat ou fraise avec chantilly et toppings</p>
+                        <button class="add-to-cart bg-accent hover:bg-primary text-white px-4 py-2 rounded-full text-sm transition flex items-center">
+                            <i class="fas fa-plus mr-2"></i>
+                            Ajouter au panier
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
+                    <div class="relative rounded-xl overflow-hidden shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1974&q=80" 
+                             alt="Notre cuisine" 
+                             class="w-full h-auto">
+                        <div class="absolute -bottom-6 -right-6 bg-accent text-dark px-6 py-3 rounded-xl shadow-lg">
+                            <div class="text-3xl font-bold">2+</div>
+                            <div class="text-sm">Ans d'expérience</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-heading mb-6 text-primary">
+                        Notre <span class="text-secondary">Histoire</span>
+                    </h2>
+                    <p class="text-gray-600 mb-6">
+                        Fondé en 2022, Burger KingTang est né de la passion pour les burgers gourmets préparés avec des ingrédients frais et locaux. 
+                        Notre chef, formé aux techniques de cuisine traditionnelle, réinvente le burger avec une touche créative.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex">
+                            <div class="mr-4 text-accent">
+                                <i class="fas fa-check-circle text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-secondary">Ingrédients Frais</h4>
+                                <p class="text-gray-600">Produits locaux et de saison sélectionnés avec soin</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="mr-4 text-accent">
+                                <i class="fas fa-check-circle text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-secondary">Préparation Artisanale</h4>
+                                <p class="text-gray-600">Tous nos pains et sauces sont faits maison quotidiennement</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="mr-4 text-accent">
+                                <i class="fas fa-check-circle text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-secondary">Service Rapide</h4>
+                                <p class="text-gray-600">Commande préparée en moins de 15 minutes</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="inline-flex items-center bg-primary hover:bg-secondary text-white px-6 py-3 rounded-full transition">
+                        <span>Nous Contacter</span>
+                        <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading mb-4">
+                    Ce que disent <span class="text-accent">nos clients</span>
+                </h2>
+                <p class="text-light max-w-2xl mx-auto">Découvrez les avis de ceux qui ont déjà testé nos burgers</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/20">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Marie D.</h4>
+                            <div class="flex text-accent">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Le burger végétarien est une tuerie ! Je ne pensais pas qu'un burger sans viande pourrait être aussi savoureux. Les frites sont parfaites."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/20">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Thomas L.</h4>
+                            <div class="flex text-accent">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Le Bacon KingTang est mon préféré. La viande est toujours parfaitement cuite et le bacon super croustillant. Je recommande !"</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-white/10 p-6 rounded-xl backdrop-blur-sm border border-white/20">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full overflow-hidden mr-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Client" class="w-full h-full object-cover">
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sophie K.</h4>
+                            <div class="flex text-accent">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Service rapide et burgers délicieux. Les milkshakes sont à tomber ! Nous y allons presque chaque semaine en famille."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-heading mb-4 text-primary">
+                    Nous <span class="text-secondary">Contacter</span>
+                </h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Commandez en ligne ou venez nous voir directement sur place</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
+                    <div class="bg-gray-50 p-8 rounded-xl shadow-md h-full">
+                        <h3 class="text-xl font-bold mb-6 text-secondary">Informations</h3>
+                        
+                        <div class="space-y-6 mb-8">
+                            <div class="flex">
+                                <div class="mr-4 text-primary">
+                                    <i class="fas fa-map-marker-alt text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Adresse</h4>
+                                    <p class="text-gray-600">123 Rue du Burger, 75000 Paris</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="mr-4 text-primary">
+                                    <i class="fas fa-phone-alt text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Téléphone</h4>
+                                    <p class="text-gray-600">01 23 45 67 89</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="mr-4 text-primary">
+                                    <i class="fas fa-envelope text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Email</h4>
+                                    <p class="text-gray-600">contact@burgerkingtang.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="mr-4 text-primary">
+                                    <i class="fas fa-clock text-2xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Horaires</h4>
+                                    <p class="text-gray-600">Lundi-Dimanche: 11h-23h</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold mb-4">Suivez-nous</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center hover:bg-secondary transition">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <form class="bg-gray-50 p-8 rounded-xl shadow-md">
+                        <h3 class="text-xl font-bold mb-6 text-secondary">Envoyez-nous un message</h3>
+                        
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-700 mb-2">Nom Complet</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-700 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-gray-700 mb-2">Sujet</label>
+                            <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-primary hover:bg-secondary text-white py-3 px-6 rounded-lg transition flex items-center justify-center">
+                            <span>Envoyer</span>
+                            <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <h2 class="text-2xl font-heading">
+                        <span class="text-primary">Burger</span><span class="text-accent">KingTang</span>
+                    </h2>
+                    <p class="mt-2 text-gray-400">Des burgers gourmets faits avec passion</p>
+                </div>
+                
+                <div class="flex flex-col items-center md:items-end">
+                    <div class="flex space-x-6 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-accent transition"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <p class="text-gray-500 text-sm">© <span id="year"></span> Burger KingTang. Tous droits réservés.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+            
+            // Change icon
+            const icon = this.querySelector('i');
+            if (menu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+
+        // Countdown timer for special offer
+        function updateCountdown() {
+            const now = new Date();
+            const endOfDay = new Date();
+            endOfDay.setHours(23, 59, 59, 0);
+            
+            const diff = endOfDay - now;
+            
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown').textContent = 
+                `${Math.floor(hours).toString().padStart(2, '0')}:${Math.floor(minutes).toString().padStart(2, '0')}:${Math.floor(seconds).toString().padStart(2, '0')}`;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Menu tabs functionality
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuItems = document.querySelectorAll('.menu-card');
+        
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs
+                menuTabs.forEach(t => t.classList.remove('active', 'bg-accent', 'text-dark'));
+                // Add active class to clicked tab
+                tab.classList.add('active', 'bg-accent', 'text-dark');
+                
+                const category = tab.getAttribute('data-category');
+                
+                // Hide all menu items
+                menuItems.forEach(item => {
+                    item.classList.add('hidden');
+                });
+                
+                // Show only items from selected category
+                document.querySelectorAll(`.menu-card[data-category="${category}"]`).forEach(item => {
+                    item.classList.remove('hidden');
+                });
+            });
+        });
+
+        // Add to cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const card = this.closest('.menu-card');
+                const itemName = card.querySelector('h3').textContent;
+                const itemPrice = card.querySelector('div.absolute').textContent;
+                
+                // Create notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed bottom-4 right-4 bg-primary text-white px-6 py-3 rounded-lg shadow-lg flex items-center animate-bounce';
+                notification.innerHTML = `
+                    <i class="fas fa-check-circle mr-2"></i>
+                    ${itemName} ajouté au panier (${itemPrice})
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Remove notification after 3 seconds
+                setTimeout(() => {
+                    notification.classList.add('opacity-0', 'transition', 'duration-500');
+                    setTimeout(() => {
+                        notification.remove();
+                    }, 500);
+                }, 3000);
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        document.getElementById('mobile-menu-button').querySelector('i').classList.remove('fa-times');
+                        document.getElementById('mobile-menu-button').querySelector('i').classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
